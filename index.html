@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -6,81 +7,136 @@
 <meta name="theme-color" content="#172b4d">
 <title>Точный расчёт — строительные калькуляторы</title>
 <style>
-:root{--navy:#172b4d;--blue:#2563eb;--bg:#f3f6fb;--card:#fff;--text:#172033;--muted:#68758a;--line:#e1e7f0;--green:#13845b;--shadow:0 8px 28px #172b4d12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+:root{--navy:#172b4d;--blue:#2563eb;--bg:#f3f6fb;--card:#fff;--text:#172033;--muted:#68758a;--line:#e1e7f0;--shadow:0 8px 28px #172b4d12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 header{background:linear-gradient(120deg,#142746,#234b78);color:white;padding:28px 18px 34px}
-.wrap{max-width:1180px;margin:auto;padding:0 18px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:800;font-size:20px;letter-spacing:.2px}.tag{font-size:12px;color:#d7e5f8;border:1px solid #ffffff44;border-radius:20px;padding:5px 10px}
-h1{font-size:clamp(28px,5vw,43px);line-height:1.12;margin:27px 0 10px;max-width:760px}header p{color:#dbe7f6;max-width:650px;margin:0}
-main{padding:24px 0 60px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
-input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:white;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
-.search{flex:1;min-width:210px}.filters{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:white;color:#43516a;padding:8px 13px;border-radius:30px;cursor:pointer}.chip.active{background:var(--navy);color:white;border-color:var(--navy)}
-.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:18px;align-items:start}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.calc{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);cursor:pointer;transition:.15s}.calc:hover{transform:translateY(-2px);border-color:#b9c9e2}.calc.selected{outline:2px solid var(--blue);border-color:transparent}.emoji{font-size:25px}.calc h3{margin:8px 0 3px;font-size:16px}.calc p{margin:0;color:var(--muted);font-size:13px}
-.panel,.estimate{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow)}.panel{position:sticky;top:12px}.panel h2,.estimate h2{margin:0 0 5px;font-size:21px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}.field small{color:var(--muted)}.field.full{grid-column:1/-1}
-.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#edf2fa;color:var(--navy)}.btn.danger{background:#fff0f0;color:#a52a2a}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.result{margin-top:17px;border-radius:12px;background:#eff6ff;padding:14px}.result .big{font-size:26px;font-weight:800;color:#164aa1}.result p{margin:2px 0;color:#52637d;font-size:13px}
-.estimate{margin-top:18px}.estimate-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.estimate table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}.estimate th,.estimate td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}.estimate td:last-child,.estimate th:last-child{text-align:right}.total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;margin-top:13px}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;font-size:20px}
+.tag{font-size:12px;color:#d7e5f8;border:1px solid #ffffff44;border-radius:20px;padding:5px 10px}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.12;margin:27px 0 10px;max-width:760px}
+header p{color:#dbe7f6;max-width:650px;margin:0}
+main{padding:24px 0 60px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+input,select,button{font:inherit}
+input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:white;color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
+.search{flex:1;min-width:210px}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:white;color:#43516a;padding:8px 13px;border-radius:30px;cursor:pointer}
+.chip.active{background:var(--navy);color:white;border-color:var(--navy)}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:18px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);cursor:pointer;transition:.15s}
+.calc:hover{transform:translateY(-2px);border-color:#b9c9e2}
+.calc.selected{outline:2px solid var(--blue);border-color:transparent}
+.emoji{font-size:25px}
+.calc h3{margin:8px 0 3px;font-size:16px}
+.calc p{margin:0;color:var(--muted);font-size:13px}
+.panel,.estimate{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow)}
+.panel{position:sticky;top:12px}
+.panel h2,.estimate h2{margin:0 0 5px;font-size:21px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}
+.field small{color:var(--muted)}
+.field.full{grid-column:1/-1}
+.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+.btn.secondary{background:#edf2fa;color:var(--navy)}
+.btn.danger{background:#fff0f0;color:#a52a2a}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.result{margin-top:17px;border-radius:12px;background:#eff6ff;padding:14px}
+.result .big{font-size:26px;font-weight:800;color:#164aa1}
+.result p{margin:2px 0;color:#52637d;font-size:13px}
+.estimate{margin-top:18px}
+.estimate-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.estimate table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.estimate th,.estimate td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
+.estimate td:last-child,.estimate th:last-child{text-align:right}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;margin-top:13px}
 .empty{padding:24px;text-align:center;color:var(--muted);background:white;border:1px dashed #cbd5e1;border-radius:14px;grid-column:1/-1}
-footer{padding:24px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}.note{font-size:12px;color:var(--muted);margin-top:12px}
+footer{padding:24px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.panel{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.top{align-items:flex-start}.tag{display:none}header{padding-top:22px}}
-
-.ad-slot{display:none;margin:16px 0;padding:16px;border:1px dashed #b8c5d8;border-radius:12px;background:#fff;color:#68758a;text-align:center;font-size:13px}
+.panel.detail-view{position:relative;top:auto;grid-column:1/-1;min-height:60vh}
+.panel[hidden],#catalogPage[hidden],#catalogToolbar[hidden]{display:none!important}
+.layout.detail-layout{grid-template-columns:1fr}
+.back-menu{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#edf2fa;color:var(--navy);font:inherit;font-weight:700;cursor:pointer}
 .partner-box{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}
-.partner-box h2{margin:0 0 5px;font-size:20px}.partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.partner-item{border:1px solid var(--line);border-radius:12px;padding:13px}.partner-item strong{display:block;margin-bottom:4px}.partner-item p{font-size:13px;color:var(--muted);margin:0}
-.partner-item a{display:inline-block;margin-top:9px;color:var(--blue);font-weight:700;text-decoration:none}
+.partner-box h2{margin:0 0 5px;font-size:20px}
+.partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.partner-item{border:1px solid var(--line);border-radius:12px;padding:13px}
+.partner-item strong{display:block;margin-bottom:4px}
+.partner-item p{font-size:13px;color:var(--muted);margin:0}
 @media(max-width:650px){.partner-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
- <div class="top"><div class="brand">◈ ТОЧНЫЙ РАСЧЁТ</div><div class="tag">СТРОИТЕЛЬНЫЕ КАЛЬКУЛЯТОРЫ</div></div>
- <h1>Рассчитайте материалы и стоимость ремонта</h1>
- <p>Практичные расчёты для ремонта и строительства. Выберите калькулятор, введите размеры и получите ориентировочное количество материалов.</p>
-</div></header>
-<!-- РЕКЛАМА: после одобрения рекламной сетью вставьте сюда её официальный код.
-     Не вставляйте выдуманные ID блоков: используйте код из личного кабинета рекламной сети. -->
-<div class="wrap"><div class="ad-slot" id="ad-top">Место для рекламного блока</div></div>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div class="brand">◈ ТОЧНЫЙ РАСЧЁТ</div>
+   <div class="tag">СТРОИТЕЛЬНЫЕ КАЛЬКУЛЯТОРЫ</div>
+  </div>
+  <h1>Рассчитайте материалы и стоимость ремонта</h1>
+  <p>Практичные расчёты для ремонта и строительства. Выберите калькулятор, введите размеры и получите ориентировочное количество материалов.</p>
+ </div>
+</header>
+
 <main class="wrap">
- <div class="toolbar"><input id="search" class="search" placeholder="Поиск калькулятора…"><div class="filters" id="filters"></div></div>
+ <div class="toolbar" id="catalogToolbar">
+  <input id="search" class="search" placeholder="Поиск калькулятора…">
+  <div class="filters" id="filters"></div>
+ </div>
+
  <div class="layout">
-  <section><div class="grid" id="catalog"></div>
+  <section id="catalogPage">
+   <div class="grid" id="catalog"></div>
+
    <section class="partner-box">
     <h2>Материалы для вашего ремонта</h2>
-    <p class="sub">Здесь будут предложения магазинов строительных материалов с партнёрскими ссылками.</p>
-    <div class="partner-grid" id="partnerOffers">
-      <div class="partner-item"><strong>Ламинат и напольные покрытия</strong><p>Добавьте ссылку на подходящий товар или каталог партнёрского магазина.</p></div>
-      <div class="partner-item"><strong>Краски и отделочные материалы</strong><p>Разместите предложения, соответствующие выбранным калькуляторам.</p></div>
-      <div class="partner-item"><strong>Сухие смеси и утеплитель</strong><p>Укажите партнёрскую ссылку после подключения к программе магазина.</p></div>
+    <p class="sub">Предложения магазинов строительных материалов.</p>
+    <div class="partner-grid">
+     <div class="partner-item"><strong>Ламинат и напольные покрытия</strong><p>Каталог напольных покрытий.</p></div>
+     <div class="partner-item"><strong>Краски и отделочные материалы</strong><p>Материалы для отделки.</p></div>
+     <div class="partner-item"><strong>Сухие смеси и утеплитель</strong><p>Материалы для строительства.</p></div>
     </div>
-    <p class="note">Партнёрские ссылки пока не подключены. Добавляйте только реальные ссылки из кабинета одобренной партнёрской программы.</p>
+   </section>
+
+   <div class="estimate">
+    <div class="estimate-head">
+     <div>
+      <h2>Моя смета</h2>
+      <div class="sub">Добавляйте результаты расчётов в общий список</div>
+     </div>
+     <button class="btn secondary" id="clearEstimate">Очистить</button>
+    </div>
+    <div id="estimateBody"><p class="sub">Пока смета пустая.</p></div>
+    <div class="total"><span>Итого</span><span id="grandTotal">0 ₽</span></div>
+    <div class="actions">
+     <button class="btn" id="csv">Скачать CSV</button>
+     <button class="btn secondary" id="print">Печать / PDF</button>
+    </div>
+   </div>
   </section>
-  <!-- РЕКЛАМА: второй рекламный слот. Вставьте сюда официальный код рекламного блока. -->
-  <div class="ad-slot" id="ad-bottom">Место для рекламного блока</div>
-  <div class="estimate"><div class="estimate-head"><div><h2>Моя смета</h2><div class="sub">Добавляйте результаты расчётов в общий список</div></div><button class="btn secondary" id="clearEstimate">Очистить</button></div>
-   <div id="estimateBody"><p class="sub">Пока смета пустая.</p></div><div class="total"><span>Итого</span><span id="grandTotal">0 ₽</span></div>
-   <div class="actions"><button class="btn" id="csv">Скачать CSV</button><button class="btn secondary" id="print">Печать / PDF</button></div></div>
-  </section>
-  <aside class="panel" id="calculator"><h2>Выберите калькулятор</h2><p class="sub">Поля для расчёта появятся здесь.</p><div class="empty">Нажмите на карточку слева</div></aside>
+
+  <aside class="panel" id="calculator" hidden>
+   <h2>Выберите калькулятор</h2>
+   <p class="sub">Поля для расчёта появятся здесь.</p>
+   <div class="empty">Нажмите на карточку слева</div>
+  </aside>
  </div>
 </main>
-<footer><div class="wrap">© <span id="year"></span> Точный расчёт. Реклама и партнёрские предложения появятся после подключения соответствующих программ. Результаты являются ориентировочными: учитывайте геометрию помещения, технологические потери и рекомендации производителя.</div></footer>
+
+<footer>
+ <div class="wrap">© <span id="year"></span> Точный расчёт. Результаты являются ориентировочными: учитывайте геометрию помещения, технологические потери и рекомендации производителя.</div>
+</footer>
+
 <script>
-/*
- НАСТРОЙКА МОНЕТИЗАЦИИ
- 1) Реклама: после одобрения сайта скопируйте официальный код рекламного блока
-    из кабинета выбранной рекламной сети и вставьте его в отмеченные выше места.
- 2) Партнёрки: замените описания в блоке partnerOffers на реальные товары,
-    изображения и ссылки, выданные партнёрской программой.
- 3) Не используйте чужие рекламные ID и не придумывайте ссылки/комиссии.
-*/
-const monetizationSetup = {
-  advertisingConnected: false,
-  affiliateProgramConnected: false
-};
 const defs=[
-{id:'wallpaper',name:'Обои',cat:'Отделка',ico:'🧻',desc:'Количество рулонов по площади стен',fields:[['Длина комнаты','length','м',4],['Ширина комнаты','width','м',3],['Высота потолка','height','м',2.7],['Ширина рулона','rollW','м',1.06],['Длина рулона','rollL','м',10],['Двери и окна','openings','м²',4],['Запас','reserve','%',10]],calc:v=>{let perimeter=2*(v.length+v.width),area=Math.max(0,perimeter*v.height-v.openings),strips=Math.ceil(perimeter/v.rollW),perStrip=Math.ceil(v.height*(1+v.reserve/100)/(v.rollL));let rolls=Math.ceil(strips*perStrip);return [rolls,'рулонов',area,'м² стен']}},
+{id:'wallpaper',name:'Обои',cat:'Отделка',ico:'🧻',desc:'Количество рулонов по площади стен',fields:[['Длина комнаты','length','м',4],['Ширина комнаты','width','м',3],['Высота потолка','height','м',2.7],['Ширина рулона','rollW','м',1.06],['Длина рулона','rollL','м',10],['Двери и окна','openings','м²',4],['Запас','reserve','%',10]],calc:v=>{let perimeter=2*(v.length+v.width),area=Math.max(0,perimeter*v.height-v.openings),strips=Math.ceil(perimeter/v.rollW),perStrip=Math.ceil(v.height*(1+v.reserve/100)/v.rollL),rolls=Math.ceil(strips*perStrip);return [rolls,'рулонов',area,'м² стен']}},
 {id:'paint',name:'Краска',cat:'Отделка',ico:'🎨',desc:'Расход краски по площади и слоям',fields:[['Площадь поверхности','area','м²',40],['Расход на 1 слой','consumption','м²/л',10],['Количество слоёв','layers','шт.',2],['Запас','reserve','%',10]],calc:v=>{let liters=v.area/v.consumption*v.layers*(1+v.reserve/100);return [Math.ceil(liters*10)/10,'л краски',v.area*v.layers,'м²·слоёв']}},
 {id:'tile',name:'Плитка',cat:'Отделка',ico:'▦',desc:'Количество плитки с учётом подрезки',fields:[['Длина поверхности','length','м',4],['Ширина поверхности','width','м',2.5],['Длина плитки','tileL','см',60],['Ширина плитки','tileW','см',30],['Запас','reserve','%',10]],calc:v=>{let a=v.length*v.width,b=v.tileL*v.tileW/10000,n=Math.ceil(a/b*(1+v.reserve/100));return [n,'шт. плитки',a,'м²']}},
 {id:'plaster',name:'Штукатурка',cat:'Отделка',ico:'🧱',desc:'Расход сухой смеси для стен',fields:[['Площадь стен','area','м²',45],['Средняя толщина слоя','thickness','мм',10],['Расход смеси','consumption','кг/м²/мм',1.5],['Вес мешка','bag','кг',30],['Запас','reserve','%',10]],calc:v=>{let kg=v.area*v.thickness*v.consumption*(1+v.reserve/100);return [Math.ceil(kg/v.bag),'мешков',kg,'кг смеси']}},
@@ -92,30 +148,187 @@ const defs=[
 {id:'insulation',name:'Утеплитель',cat:'Строительство',ico:'❄️',desc:'Площадь и объём теплоизоляции',fields:[['Площадь утепления','area','м²',50],['Толщина утеплителя','thickness','мм',100],['Площадь упаковки','pack','м²',5],['Запас','reserve','%',5]],calc:v=>{let a=v.area*(1+v.reserve/100),vol=a*v.thickness/1000;return [Math.ceil(a/v.pack),'упаковок',vol,'м³ утеплителя']}},
 {id:'renovation',name:'Стоимость ремонта',cat:'Смета',ico:'🧮',desc:'Предварительная оценка по площади',fields:[['Площадь помещения','area','м²',40],['Черновые работы','rough','₽/м²',4500],['Чистовая отделка','finish','₽/м²',6500],['Электрика и сантехника','systems','₽/м²',2500],['Резерв','reserve','%',10]],calc:v=>{let base=v.area*(v.rough+v.finish+v.systems),total=base*(1+v.reserve/100);return [Math.round(total),'₽ ориентировочно',Math.round(base),'₽ без резерва']}}
 ];
+
 const fmt=n=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:2});
-let selected=null,lastResult=null,estimate=JSON.parse(localStorage.getItem('tr-estimate')||'[]'),category='Все';
-const catalog=document.getElementById('catalog'),panel=document.getElementById('calculator'),filters=document.getElementById('filters');
+let selected=null,estimate=JSON.parse(localStorage.getItem('tr-estimate')||'[]'),category='Все';
+
+const catalog=document.getElementById('catalog');
+const panel=document.getElementById('calculator');
+const filters=document.getElementById('filters');
+const catalogPage=document.getElementById('catalogPage');
+const catalogToolbar=document.getElementById('catalogToolbar');
+const layout=document.querySelector('.layout');
+
 const cats=['Все',...new Set(defs.map(x=>x.cat))];
 filters.innerHTML=cats.map(c=>`<button class="chip ${c==='Все'?'active':''}" data-cat="${c}">${c}</button>`).join('');
-filters.addEventListener('click',e=>{let b=e.target.closest('button[data-cat]');if(!b)return;category=b.dataset.cat;filters.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));renderCatalog()});
+
+filters.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-cat]');
+ if(!b)return;
+ category=b.dataset.cat;
+ filters.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));
+ renderCatalog();
+});
+
 document.getElementById('search').addEventListener('input',renderCatalog);
-function renderCatalog(){let q=document.getElementById('search').value.toLowerCase();let list=defs.filter(d=>(category==='Все'||d.cat===category)&&(d.name+' '+d.desc+' '+d.cat).toLowerCase().includes(q));catalog.innerHTML=list.length?list.map(d=>`<article class="calc ${selected===d.id?'selected':''}" data-id="${d.id}"><div class="emoji">${d.ico}</div><h3>${d.name}</h3><p>${d.desc}</p></article>`).join(''):'<div class="empty">Ничего не найдено</div>'}
-catalog.addEventListener('click',e=>{let c=e.target.closest('[data-id]');if(c)openCalc(c.dataset.id)});
-function openCalc(id){selected=id;let d=defs.find(x=>x.id===id);renderCatalog();panel.innerHTML=`<h2>${d.ico} ${d.name}</h2><p class="sub">${d.desc}</p><div class="fields">${d.fields.map(([label,key,unit,val])=>`<div class="field"><label for="f-${key}">${label}</label><input id="f-${key}" type="number" min="0" step="any" value="${val}"><small>${unit}</small></div>`).join('')}</div><div class="actions"><button class="btn" id="calculate">Рассчитать</button><button class="btn secondary" id="reset">Сбросить</button></div><div id="output"></div><p class="note">Расчёт ориентировочный. Перед покупкой проверьте нормы расхода и размеры упаковки конкретного производителя.</p>`;
-document.getElementById('calculate').onclick=calculate;document.getElementById('reset').onclick=()=>openCalc(id);calculate()}
-function calculate(){let d=defs.find(x=>x.id===selected),v={};for(let [,key] of d.fields){let el=document.getElementById('f-'+key);v[key]=Math.max(0,Number(el.value)||0)}if(d.fields.some(([,key])=>v[key]<=0&& !['openings','reserve'].includes(key))){document.getElementById('output').innerHTML='<div class="result"><p>Заполните все обязательные поля значениями больше нуля.</p></div>';return}
-let r=d.calc(v);lastResult={name:d.name,quantity:r[0],unit:r[1],detail:r[2],detailUnit:r[3]};document.getElementById('output').innerHTML=`<div class="result"><p>Результат расчёта</p><div class="big">${fmt(r[0])} ${r[1]}</div><p>Дополнительно: ${fmt(r[2])} ${r[3]}</p><div class="actions"><button class="btn" id="addToEstimate">Добавить в смету</button></div></div>`;document.getElementById('addToEstimate').onclick=()=>{let price=prompt('Укажите цену за единицу ('+r[1]+'), ₽. Оставьте 0, если цена пока неизвестна:','0');if(price===null)return;let p=Math.max(0,Number(price)||0);estimate.push({name:d.name,qty:r[0],unit:r[1],price:p,sum:r[0]*p});saveEstimate()}}
-function saveEstimate(){localStorage.setItem('tr-estimate',JSON.stringify(estimate));renderEstimate()}
-function renderEstimate(){let body=document.getElementById('estimateBody');if(!estimate.length){body.innerHTML='<p class="sub">Пока смета пустая.</p>';document.getElementById('grandTotal').textContent='0 ₽';return}body.innerHTML=`<table><thead><tr><th>Позиция</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th></tr></thead><tbody>${estimate.map((x,i)=>`<tr><td>${x.name}</td><td>${fmt(x.qty)} ${x.unit}</td><td>${fmt(x.price)} ₽</td><td>${fmt(x.sum)} ₽</td><td><button class="btn danger" data-remove="${i}" aria-label="Удалить">×</button></td></tr>`).join('')}</tbody></table>`;document.getElementById('grandTotal').textContent=fmt(estimate.reduce((s,x)=>s+x.sum,0))+' ₽'}
-document.getElementById('estimateBody').addEventListener('click',e=>{let b=e.target.closest('[data-remove]');if(b){estimate.splice(Number(b.dataset.remove),1);saveEstimate()}});
-document.getElementById('clearEstimate').onclick=()=>{if(confirm('Очистить всю смету?')){estimate=[];saveEstimate()}};
-document.getElementById('csv').onclick=()=>{if(!estimate.length){alert('Смета пока пустая');return}let rows=[['Позиция','Количество','Единица','Цена','Сумма'],...estimate.map(x=>[x.name,x.qty,x.unit,x.price,x.sum])];let csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='smeta-tochnyy-raschet.csv';a.click();URL.revokeObjectURL(a.href)};
+
+function renderCatalog(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const list=defs.filter(d=>(category==='Все'||d.cat===category)&&(d.name+' '+d.desc+' '+d.cat).toLowerCase().includes(q));
+ catalog.innerHTML=list.length?list.map(d=>`<article class="calc ${selected===d.id?'selected':''}" data-id="${d.id}"><div class="emoji">${d.ico}</div><h3>${d.name}</h3><p>${d.desc}</p></article>`).join(''):'<div class="empty">Ничего не найдено</div>';
+}
+
+catalog.addEventListener('click',e=>{
+ const c=e.target.closest('[data-id]');
+ if(c)openCalc(c.dataset.id);
+});
+
+function openCalc(id,options={}){
+ const d=defs.find(x=>x.id===id);
+ if(!d)return;
+
+ selected=id;
+ catalogPage.hidden=true;
+ catalogToolbar.hidden=true;
+ panel.hidden=false;
+ panel.classList.add('detail-view');
+ layout.classList.add('detail-layout');
+
+ if(options.navigate!==false&&location.hash!=='#calc-'+id){
+  history.pushState({calc:id},'','#calc-'+id);
+ }
+
+ renderCatalog();
+
+ panel.innerHTML=
+  '<button class="back-menu" id="backToCatalog" type="button"><span aria-hidden="true">←</span> Назад к калькуляторам</button>'+
+  '<h2>'+d.ico+' '+d.name+'</h2>'+
+  '<p class="sub">'+d.desc+'</p>'+
+  '<div class="fields">'+d.fields.map(([label,key,unit,val])=>
+   '<div class="field"><label for="f-'+key+'">'+label+'</label><input id="f-'+key+'" type="number" min="0" step="any" value="'+val+'"><small>'+unit+'</small></div>'
+  ).join('')+'</div>'+
+  '<div class="actions"><button class="btn" id="calculate">Рассчитать</button><button class="btn secondary" id="reset">Сбросить</button></div>'+
+  '<div id="output"></div>'+
+  '<p class="note">Расчёт ориентировочный. Перед покупкой проверьте нормы расхода и размеры упаковки конкретного производителя.</p>';
+
+ document.getElementById('backToCatalog').onclick=()=>{
+  if(location.hash.startsWith('#calc-'))history.back();
+  else closeCalc();
+ };
+ document.getElementById('calculate').onclick=calculate;
+ document.getElementById('reset').onclick=()=>openCalc(id,{navigate:false});
+ calculate();
+}
+
+function closeCalc(){
+ selected=null;
+ panel.hidden=true;
+ panel.classList.remove('detail-view');
+ catalogPage.hidden=false;
+ catalogToolbar.hidden=false;
+ layout.classList.remove('detail-layout');
+ renderCatalog();
+}
+
+window.addEventListener('popstate',()=>{
+ const match=location.hash.match(/^#calc-(.+)$/);
+ if(match)openCalc(decodeURIComponent(match[1]),{navigate:false});
+ else closeCalc();
+});
+
+function calculate(){
+ const d=defs.find(x=>x.id===selected);
+ if(!d)return;
+
+ const v={};
+ for(const [,key] of d.fields){
+  const el=document.getElementById('f-'+key);
+  v[key]=Math.max(0,Number(el.value)||0);
+ }
+
+ if(d.fields.some(([,key])=>v[key]<=0&&!['openings','reserve'].includes(key))){
+  document.getElementById('output').innerHTML='<div class="result"><p>Заполните все обязательные поля значениями больше нуля.</p></div>';
+  return;
+ }
+
+ const r=d.calc(v);
+
+ document.getElementById('output').innerHTML=
+  `<div class="result">
+   <p>Результат расчёта</p>
+   <div class="big">${fmt(r[0])} ${r[1]}</div>
+   <p>Дополнительно: ${fmt(r[2])} ${r[3]}</p>
+   <div class="actions"><button class="btn" id="addToEstimate">Добавить в смету</button></div>
+  </div>`;
+
+ document.getElementById('addToEstimate').onclick=()=>{
+  const price=prompt('Укажите цену за единицу ('+r[1]+'), ₽. Оставьте 0, если цена пока неизвестна:','0');
+  if(price===null)return;
+  const p=Math.max(0,Number(price)||0);
+  estimate.push({name:d.name,qty:r[0],unit:r[1],price:p,sum:r[0]*p});
+  saveEstimate();
+ };
+}
+
+function saveEstimate(){
+ localStorage.setItem('tr-estimate',JSON.stringify(estimate));
+ renderEstimate();
+}
+
+function renderEstimate(){
+ const body=document.getElementById('estimateBody');
+
+ if(!estimate.length){
+  body.innerHTML='<p class="sub">Пока смета пустая.</p>';
+  document.getElementById('grandTotal').textContent='0 ₽';
+  return;
+ }
+
+ body.innerHTML=`<table>
+ <thead><tr><th>Позиция</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th></tr></thead>
+ <tbody>${estimate.map((x,i)=>`<tr>
+ <td>${x.name}</td><td>${fmt(x.qty)} ${x.unit}</td>
+ <td>${fmt(x.price)} ₽</td><td>${fmt(x.sum)} ₽</td>
+ <td><button class="btn danger" data-remove="${i}" aria-label="Удалить">×</button></td>
+ </tr>`).join('')}</tbody></table>`;
+
+ document.getElementById('grandTotal').textContent=fmt(estimate.reduce((s,x)=>s+x.sum,0))+' ₽';
+}
+
+document.getElementById('estimateBody').addEventListener('click',e=>{
+ const b=e.target.closest('[data-remove]');
+ if(b){
+  estimate.splice(Number(b.dataset.remove),1);
+  saveEstimate();
+ }
+});
+
+document.getElementById('clearEstimate').onclick=()=>{
+ if(confirm('Очистить всю смету?')){
+  estimate=[];
+  saveEstimate();
+ }
+};
+
+document.getElementById('csv').onclick=()=>{
+ if(!estimate.length){alert('Смета пока пустая');return;}
+ const rows=[['Позиция','Количество','Единица','Цена','Сумма'],...estimate.map(x=>[x.name,x.qty,x.unit,x.price,x.sum])];
+ const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(';')).join('\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download='smeta-tochnyy-raschet.csv';
+ a.click();
+ URL.revokeObjectURL(a.href);
+};
+
 document.getElementById('print').onclick=()=>window.print();
 document.getElementById('year').textContent=new Date().getFullYear();
-renderCatalog();renderEstimate();
-// Рекламные контейнеры скрыты, пока в них не добавлен официальный рекламный код.
-document.querySelectorAll('.ad-slot').forEach(slot => {
-  if (slot.querySelector('iframe, ins, script')) slot.style.display = 'block';
-});
+
+renderCatalog();
+renderEstimate();
+
+const initialRoute=location.hash.match(/^#calc-(.+)$/);
+if(initialRoute)openCalc(decodeURIComponent(initialRoute[1]),{navigate:false});
 </script>
-</body></html>
+</body>
+</html>
