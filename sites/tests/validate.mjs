@@ -32,5 +32,5 @@ assert.match(app,/navigator\.clipboard\.writeText/);
 assert.match(css,/@media\(max-width:720px\)/);
 assert.match(css,/prefers-reduced-motion/);
 assert.match(css,/:focus-visible/);
-assert.match(read("privacy.html"),/не отправляются на сервер/);
+assert.match(read("privacy.html"),/не отправляются на сервер/);\nassert.match(portal,/id="tool-search"/);\nassert.match(portal,/id="tool-category"/);\nassert.match(directory,/addEventListener\("input",filter\)/);\nassert.match(directory,/addEventListener\("change",filter\)/);\nassert.match(directory,/toLocaleLowerCase/);
 console.log("PASS: 20 unique routes; metadata, inputs, result controls, engine mapping, shared assets and responsive/accessibility rules checked.");
