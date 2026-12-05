@@ -4,7 +4,7 @@
 **Format:** 4 × 15-second chapters, stitched into one 60-second vertical video  
 **Audience:** Russian-speaking beginner sellers and small-business owners  
 **Purpose:** Explain revenue, gross profit, margin and markup without jargon  
-**Status:** Chapter 1 generation submitted in Canva; chapters 2–4 are prepared, not yet generated.
+**Status:** CANCELLED by user request on 2026-12-06. Do not continue, generate, edit or publish this topic. A previously submitted Canva generation may complete automatically; no further actions are authorized.
 
 ## Core example (verified arithmetic)
 - Sale price / revenue: 1,000 RUB
