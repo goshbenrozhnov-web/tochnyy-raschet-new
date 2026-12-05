@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 const root=path.resolve("sites");
 const slugs=["paint","wallpaper","tile","laminate","concrete","mortar","room-area","heating","electricity","water","budget","savings","debt","paycheck","overtime","freelance","markup","margin","breakeven","marketplace"];
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
-const app=read("shared/app.js"), css=read("shared/style.css"), portal=read("index.html");
+const app=read("shared/app.js"), css=read("shared/style.css"), portal=read("index.html"), directory=read("shared/directory.js");
 assert.equal(new Set(slugs).size,20,"slugs must be unique");
 assert.equal((portal.match(/href="[^"]+\//g)||[]).length>=20,true,"portal must link to 20 tool routes");
 for(const slug of slugs){
