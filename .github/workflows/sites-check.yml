@@ -1,0 +1,18 @@
+name: Validate calculator portfolio
+on:
+  push:
+    branches: [cis-foundation]
+    paths: ["sites/**"]
+  pull_request:
+    branches: [main]
+    paths: ["sites/**"]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --check sites/shared/app.js
+      - run: node sites/tests/validate.mjs

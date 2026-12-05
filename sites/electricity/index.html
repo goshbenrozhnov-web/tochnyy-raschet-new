@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калькулятор стоимости электричества</title><meta name="description" content="Посчитайте стоимость электроэнергии по потреблению в киловатт-часах и тарифу.">
+<meta name="theme-color" content="#f5f8f5"><meta property="og:type" content="website"><meta property="og:title" content="Калькулятор стоимости электричества"><meta property="og:description" content="Посчитайте стоимость электроэнергии по потреблению в киловатт-часах и тарифу.">
+<link rel="stylesheet" href="../shared/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор электричества","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ru","description":"Посчитайте стоимость электроэнергии по потреблению в киловатт-часах и тарифу."}</script>
+<script defer src="../shared/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">ПростоСчёт</a></div></header>
+<main class="wrap">
+<nav class="crumb"><a href="../index.html">Все инструменты</a> / Коммунальные услуги</nav>
+<section class="hero"><span class="tag">Коммунальные услуги</span><h1>Калькулятор электричества</h1><p class="lead">Посчитайте стоимость электроэнергии по потреблению в киловатт-часах и тарифу.</p></section>
+<div class="layout">
+<section class="panel"><h2>Введите параметры</h2><form id="calc-form" novalidate></form><div class="actions"><button class="primary" type="submit" form="calc-form">Рассчитать</button><button class="secondary" type="button" id="reset">Сбросить</button></div><section class="result" id="result" aria-live="polite" hidden></section><div class="actions"><button class="secondary" type="button" id="copy">Скопировать результат</button></div><p class="hint">Расчёт выполняется прямо в браузере. Введённые значения не отправляются на сервер.</p></section>
+<aside class="panel side"><h2>Как это работает</h2><p>Заполните поля — результат обновится автоматически. Значения по умолчанию приведены только как пример.</p><ul><li>Проверьте единицы измерения.</li><li>Учитывайте запас и дополнительные расходы.</li><li>Сверьте итог с условиями производителя или поставщика.</li></ul><p class="disclaimer">Результат ориентировочный и зависит от точности введённых данных. Это не коммерческая смета и не профессиональная консультация.</p></aside>
+</div>
+<section class="related"><h2>Другие полезные расчёты</h2><a href="../paint/">Краска</a><a href="../tile/">Плитка</a><a href="../laminate/">Ламинат</a><a href="../budget/">Бюджет</a><a href="../marketplace/">Прибыль товара</a></section>
+</main>
+<footer class="footer"><div class="wrap"><a href="../index.html">Главная</a><a href="../privacy.html">Конфиденциальность</a><a href="../about.html">О проекте</a><p>ПростоСчёт — бесплатные простые калькуляторы. Проверьте исходные данные перед принятием решений.</p></div></footer>
+<div id="calculator" data-tool="electricity" data-fields='[["usage","Потребление","кВт·ч",250,0.1],["rate","Тариф за 1 кВт·ч","₽",6.5,0.01]]' hidden></div>
+</body></html>
