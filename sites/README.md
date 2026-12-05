@@ -11,7 +11,7 @@ Open `sites/index.html` locally or deploy the `sites` directory as the static ou
 - `shared/style.css` — responsive visual system.
 - `<slug>/index.html` — dedicated page for each calculator.
 - `privacy.html`, `about.html` — draft disclosures; owner contact details must be completed before launch.
-- `tests/validate.mjs` — static integrity checks.
+- `tests/validate.mjs` — static integrity checks.\n- `tests/formula-cases.md` — 20 hand-checked sample calculations and edge-case notes.
 
 ## Local preview
 Run a static server from this directory, for example:
