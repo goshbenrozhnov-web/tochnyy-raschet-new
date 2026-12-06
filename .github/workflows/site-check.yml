@@ -20,7 +20,7 @@ jobs:
           import { readFileSync } from "node:fs";
           import { Script, runInNewContext } from "node:vm";
           const html = readFileSync("index.html", "utf8");
-          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).join("\\n");
+          const scripts = html.split("<script").slice(1).map(block => block.split(">").slice(1).join(">").split("</script>")[0]).join("\\n");
           new Script(scripts);
           const start = html.indexOf("const defs=[");
           const end = html.indexOf("const fmt=", start);
