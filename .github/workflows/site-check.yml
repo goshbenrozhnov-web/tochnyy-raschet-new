@@ -44,7 +44,7 @@ jobs:
             ["linoleum length includes the 5% reserve", close(linoleum[2], 5.25)],
             ["paint consumption includes layers and reserve", close(paint[0], 8.8)],
             ["concrete volume includes reserve", close(concrete[0], 1.58)],
-            ["all 10 calculator definitions exist", defs.length === 10],
+            ["all 11 calculator definitions exist", defs.length === 11],
             ["short wallpaper roll has a user-facing guard", html.includes("v.rollL<v.height*(1+v.reserve/100)")],
             ["numeric input parsing rejects non-finite values", html.includes("Number.isFinite(raw)")],
             ["search metadata is present", html.includes('name="description"') && html.includes('property="og:title"')]
