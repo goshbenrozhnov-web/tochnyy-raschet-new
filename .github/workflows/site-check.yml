@@ -33,6 +33,9 @@ jobs:
           const linoleum = defs.find(x => x.id === "linoleum").calc({
             length: 5, width: 3.5, rollW: 4, reserve: 5
           });
+          const wideLinoleum = defs.find(x => x.id === "linoleum").calc({
+            length: 5, width: 6, rollW: 4, reserve: 5
+          });
           const paint = defs.find(x => x.id === "paint").calc({
             area: 40, consumption: 10, layers: 2, reserve: 10
           });
@@ -42,6 +45,7 @@ jobs:
           const checks = [
             ["10 m wallpaper roll covers 3 strips; 14 strips require 5 rolls", wallpaper[0] === 5],
             ["linoleum length includes the 5% reserve", close(linoleum[2], 5.25)],
+            ["linoleum uses two strips when room width exceeds roll width", close(wideLinoleum[2], 10.5)],
             ["paint consumption includes layers and reserve", close(paint[0], 8.8)],
             ["concrete volume includes reserve", close(concrete[0], 1.58)],
             ["all 11 calculator definitions exist", defs.length === 11],
