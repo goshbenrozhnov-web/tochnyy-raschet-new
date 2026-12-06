@@ -1,0 +1,59 @@
+name: Validate construction calculators
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check inline JavaScript syntax and key formulas
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          import { Script, runInNewContext } from "node:vm";
+          const html = readFileSync("index.html", "utf8");
+          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).join("\\n");
+          new Script(scripts);
+          const start = html.indexOf("const defs=[");
+          const end = html.indexOf("const fmt=", start);
+          if (start < 0 || end < 0) throw new Error("Calculator definitions were not found");
+          const defs = runInNewContext(html.slice(start, end) + ";defs");
+          const close = (a, b) => Math.abs(a - b) < 0.011;
+          const wallpaper = defs.find(x => x.id === "wallpaper").calc({
+            length: 4, width: 3, height: 2.7, rollW: 1.06, rollL: 10, openings: 4, reserve: 10
+          });
+          const linoleum = defs.find(x => x.id === "linoleum").calc({
+            length: 5, width: 3.5, rollW: 4, reserve: 5
+          });
+          const paint = defs.find(x => x.id === "paint").calc({
+            area: 40, consumption: 10, layers: 2, reserve: 10
+          });
+          const concrete = defs.find(x => x.id === "concrete").calc({
+            length: 5, width: 3, thickness: 10, reserve: 5
+          });
+          const checks = [
+            ["10 m wallpaper roll covers 3 strips; 14 strips require 5 rolls", wallpaper[0] === 5],
+            ["linoleum length includes the 5% reserve", close(linoleum[2], 5.25)],
+            ["paint consumption includes layers and reserve", close(paint[0], 8.8)],
+            ["concrete volume includes reserve", close(concrete[0], 1.58)],
+            ["all 10 calculator definitions exist", defs.length === 10],
+            ["short wallpaper roll has a user-facing guard", html.includes("v.rollL<v.height*(1+v.reserve/100)")],
+            ["numeric input parsing rejects non-finite values", html.includes("Number.isFinite(raw)")],
+            ["search metadata is present", html.includes('name="description"') && html.includes('property="og:title"')]
+          ];
+          for (const [name, ok] of checks) console.log((ok ? "PASS" : "FAIL") + " — " + name);
+          if (checks.some(([, ok]) => !ok)) process.exit(1);
+          NODE
+      - name: Check hosting and repository documentation
+        run: |
+          test ! -f netlify.toml
+          grep -q "RelaxDev" README.md
+          grep -q "Do not configure Netlify" README.md
