@@ -137,12 +137,12 @@ footer{padding:24px 0;color:var(--muted);font-size:12px;border-top:1px solid var
 
 <script>
 const defs=[
-{id:'wallpaper',name:'Обои',cat:'Отделка',ico:'🧻',desc:'Количество рулонов по площади стен',fields:[['Длина комнаты','length','м',4],['Ширина комнаты','width','м',3],['Высота потолка','height','м',2.7],['Ширина рулона','rollW','м',1.06],['Длина рулона','rollL','м',10],['Двери и окна','openings','м²',4],['Запас','reserve','%',10]],calc:v=>{let perimeter=2*(v.length+v.width),area=Math.max(0,perimeter*v.height-v.openings),strips=Math.ceil(perimeter/v.rollW),perStrip=Math.ceil(v.height*(1+v.reserve/100)/v.rollL),rolls=Math.ceil(strips*perStrip);return [rolls,'рулонов',area,'м² стен']}},
+{id:'wallpaper',name:'Обои',cat:'Отделка',ico:'🧻',desc:'Количество рулонов по площади стен',fields:[['Длина комнаты','length','м',4],['Ширина комнаты','width','м',3],['Высота потолка','height','м',2.7],['Ширина рулона','rollW','м',1.06],['Длина рулона','rollL','м',10],['Двери и окна','openings','м²',4],['Запас','reserve','%',10]],calc:v=>{let perimeter=2*(v.length+v.width),area=Math.max(0,perimeter*v.height-v.openings),strips=Math.ceil(perimeter/v.rollW),stripLength=v.height*(1+v.reserve/100),stripsPerRoll=Math.floor(v.rollL/stripLength),rolls=stripsPerRoll>0?Math.ceil(strips/stripsPerRoll):0;return [rolls,'рулонов',area,'м² стен']}},
 {id:'paint',name:'Краска',cat:'Отделка',ico:'🎨',desc:'Расход краски по площади и слоям',fields:[['Площадь поверхности','area','м²',40],['Расход на 1 слой','consumption','м²/л',10],['Количество слоёв','layers','шт.',2],['Запас','reserve','%',10]],calc:v=>{let liters=v.area/v.consumption*v.layers*(1+v.reserve/100);return [Math.ceil(liters*10)/10,'л краски',v.area*v.layers,'м²·слоёв']}},
 {id:'tile',name:'Плитка',cat:'Отделка',ico:'▦',desc:'Количество плитки с учётом подрезки',fields:[['Длина поверхности','length','м',4],['Ширина поверхности','width','м',2.5],['Длина плитки','tileL','см',60],['Ширина плитки','tileW','см',30],['Запас','reserve','%',10]],calc:v=>{let a=v.length*v.width,b=v.tileL*v.tileW/10000,n=Math.ceil(a/b*(1+v.reserve/100));return [n,'шт. плитки',a,'м²']}},
 {id:'plaster',name:'Штукатурка',cat:'Отделка',ico:'🧱',desc:'Расход сухой смеси для стен',fields:[['Площадь стен','area','м²',45],['Средняя толщина слоя','thickness','мм',10],['Расход смеси','consumption','кг/м²/мм',1.5],['Вес мешка','bag','кг',30],['Запас','reserve','%',10]],calc:v=>{let kg=v.area*v.thickness*v.consumption*(1+v.reserve/100);return [Math.ceil(kg/v.bag),'мешков',kg,'кг смеси']}},
 {id:'laminate',name:'Ламинат',cat:'Пол',ico:'🪵',desc:'Площадь и упаковки ламината',fields:[['Длина комнаты','length','м',5],['Ширина комнаты','width','м',3.5],['Площадь упаковки','pack','м²',2.2],['Запас','reserve','%',8]],calc:v=>{let a=v.length*v.width*(1+v.reserve/100);return [Math.ceil(a/v.pack),'упаковок',a,'м² с запасом']}},
-{id:'linoleum',name:'Линолеум',cat:'Пол',ico:'〰️',desc:'Площадь покрытия и погонные метры',fields:[['Длина комнаты','length','м',5],['Ширина комнаты','width','м',3.5],['Ширина рулона','rollW','м',4],['Запас','reserve','%',5]],calc:v=>{let a=v.length*v.width*(1+v.reserve/100),meters=Math.ceil(v.length*100)/100;return [Math.ceil(a*100)/100,'м² линолеума',meters,'пог. м ориентировочно']}},
+{id:'linoleum',name:'Линолеум',cat:'Пол',ico:'〰️',desc:'Площадь покрытия и погонные метры',fields:[['Длина комнаты','length','м',5],['Ширина комнаты','width','м',3.5],['Ширина рулона','rollW','м',4],['Запас','reserve','%',5]],calc:v=>{let a=v.length*v.width*(1+v.reserve/100),meters=Math.ceil(v.length*(1+v.reserve/100)*100)/100;return [Math.ceil(a*100)/100,'м² линолеума',meters,'пог. м ориентировочно']}},
 {id:'concrete',name:'Бетон',cat:'Строительство',ico:'🏗️',desc:'Объём бетона для заливки',fields:[['Длина','length','м',5],['Ширина','width','м',3],['Толщина слоя','thickness','см',10],['Запас','reserve','%',5]],calc:v=>{let m=v.length*v.width*v.thickness/100*(1+v.reserve/100);return [Math.ceil(m*100)/100,'м³ бетона',m*2400,'кг при 2400 кг/м³']}},
 {id:'screed',name:'Стяжка',cat:'Пол',ico:'📐',desc:'Объём и масса смеси для стяжки',fields:[['Площадь пола','area','м²',30],['Толщина стяжки','thickness','см',5],['Плотность смеси','density','кг/м³',2000],['Вес мешка','bag','кг',25],['Запас','reserve','%',7]],calc:v=>{let volume=v.area*v.thickness/100,kg=volume*v.density*(1+v.reserve/100);return [Math.ceil(kg/v.bag),'мешков',volume,'м³ раствора']}},
 {id:'drywall',name:'Гипсокартон',cat:'Отделка',ico:'▤',desc:'Листы для обшивки стен',fields:[['Площадь стен','area','м²',35],['Площадь листа','sheet','м²',3],['Запас','reserve','%',10]],calc:v=>{let a=v.area*(1+v.reserve/100);return [Math.ceil(a/v.sheet),'листов ГКЛ',a,'м² с запасом']}},
@@ -244,11 +244,16 @@ function calculate(){
  const v={};
  for(const [,key] of d.fields){
   const el=document.getElementById('f-'+key);
-  v[key]=Math.max(0,Number(el.value)||0);
+  const raw=Number(el.value);v[key]=Number.isFinite(raw)?Math.max(0,raw):0;
  }
 
  if(d.fields.some(([,key])=>v[key]<=0&&!['openings','reserve'].includes(key))){
   document.getElementById('output').innerHTML='<div class="result"><p>Заполните все обязательные поля значениями больше нуля.</p></div>';
+  return;
+ }
+
+ if(d.id==='wallpaper'&&v.rollL<v.height*(1+v.reserve/100)){
+  document.getElementById('output').innerHTML='<div class="result"><p>Длина рулона меньше длины одной полосы с учётом запаса. Укажите более длинный рулон или уменьшите запас.</p></div>';
   return;
  }
 
