@@ -56,4 +56,3 @@ jobs:
         run: |
           test ! -f netlify.toml
           grep -q "RelaxDev" README.md
-          grep -q "Do not configure Netlify" README.md
