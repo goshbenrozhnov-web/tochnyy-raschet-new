@@ -148,7 +148,7 @@ const defs=[
 {id:'tile',name:'Плитка',cat:'Отделка',ico:'▦',desc:'Количество плитки с учётом подрезки',fields:[['Длина поверхности','length','м',4],['Ширина поверхности','width','м',2.5],['Длина плитки','tileL','см',60],['Ширина плитки','tileW','см',30],['Запас','reserve','%',10]],calc:v=>{let a=v.length*v.width,b=v.tileL*v.tileW/10000,n=Math.ceil(a/b*(1+v.reserve/100));return [n,'шт. плитки',a,'м²']}},
 {id:'plaster',name:'Штукатурка',cat:'Отделка',ico:'🧱',desc:'Расход сухой смеси для стен',fields:[['Площадь стен','area','м²',45],['Средняя толщина слоя','thickness','мм',10],['Расход смеси','consumption','кг/м²/мм',1.5],['Вес мешка','bag','кг',30],['Запас','reserve','%',10]],calc:v=>{let kg=v.area*v.thickness*v.consumption*(1+v.reserve/100);return [Math.ceil(kg/v.bag),'мешков',kg,'кг смеси']}},
 {id:'laminate',name:'Ламинат',cat:'Пол',ico:'🪵',desc:'Площадь и упаковки ламината',fields:[['Длина комнаты','length','м',5],['Ширина комнаты','width','м',3.5],['Площадь упаковки','pack','м²',2.2],['Запас','reserve','%',8]],calc:v=>{let a=v.length*v.width*(1+v.reserve/100);return [Math.ceil(a/v.pack),'упаковок',a,'м² с запасом']}},
-{id:'linoleum',name:'Линолеум',cat:'Пол',ico:'〰️',desc:'Площадь покрытия и погонные метры',fields:[['Длина комнаты','length','м',5],['Ширина комнаты','width','м',3.5],['Ширина рулона','rollW','м',4],['Запас','reserve','%',5]],calc:v=>{let a=v.length*v.width*(1+v.reserve/100),meters=Math.ceil(v.length*(1+v.reserve/100)*100)/100;return [Math.ceil(a*100)/100,'м² линолеума',meters,'пог. м ориентировочно']}},
+{id:'linoleum',name:'Линолеум',cat:'Пол',ico:'〰️',desc:'Площадь покрытия и погонные метры',fields:[['Длина комнаты','length','м',5],['Ширина комнаты','width','м',3.5],['Ширина рулона','rollW','м',4],['Запас','reserve','%',5]],calc:v=>{let a=v.length*v.width*(1+v.reserve/100),strips=Math.ceil(v.width/v.rollW),meters=Math.ceil(v.length*strips*(1+v.reserve/100)*100)/100;return [Math.ceil(a*100)/100,'м² линолеума',meters,'пог. м рулона']}},
 {id:'concrete',name:'Бетон',cat:'Строительство',ico:'🏗️',desc:'Объём бетона для заливки',fields:[['Длина','length','м',5],['Ширина','width','м',3],['Толщина слоя','thickness','см',10],['Запас','reserve','%',5]],calc:v=>{let m=v.length*v.width*v.thickness/100*(1+v.reserve/100);return [Math.ceil(m*100)/100,'м³ бетона',m*2400,'кг при 2400 кг/м³']}},
 {id:'screed',name:'Стяжка',cat:'Пол',ico:'📐',desc:'Объём и масса смеси для стяжки',fields:[['Площадь пола','area','м²',30],['Толщина стяжки','thickness','см',5],['Плотность смеси','density','кг/м³',2000],['Вес мешка','bag','кг',25],['Запас','reserve','%',7]],calc:v=>{let volume=v.area*v.thickness/100,kg=volume*v.density*(1+v.reserve/100);return [Math.ceil(kg/v.bag),'мешков',volume,'м³ раствора']}},
 {id:'drywall',name:'Гипсокартон',cat:'Отделка',ico:'▤',desc:'Листы для обшивки стен',fields:[['Площадь стен','area','м²',35],['Площадь листа','sheet','м²',3],['Запас','reserve','%',10]],calc:v=>{let a=v.area*(1+v.reserve/100);return [Math.ceil(a/v.sheet),'листов ГКЛ',a,'м² с запасом']}},
@@ -157,7 +157,8 @@ const defs=[
 ];
 
 const fmt=n=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:2});
-let selected=null,estimate=JSON.parse(localStorage.getItem('tr-estimate')||'[]'),category='Все';
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+let selected=null,estimate=(()=>{try{const saved=JSON.parse(localStorage.getItem('tr-estimate')||'[]');return Array.isArray(saved)?saved.filter(x=>x&&typeof x.name==='string'&&typeof x.unit==='string'&&Number.isFinite(Number(x.qty))&&Number(x.qty)>=0&&Number.isFinite(Number(x.price))&&Number(x.price)>=0&&Number.isFinite(Number(x.sum))&&Number(x.sum)>=0):[]}catch{return[]}})(),category='Все';
 
 const catalog=document.getElementById('catalog');
 const panel=document.getElementById('calculator');
@@ -299,7 +300,7 @@ function renderEstimate(){
  body.innerHTML=`<table>
  <thead><tr><th>Позиция</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th></tr></thead>
  <tbody>${estimate.map((x,i)=>`<tr>
- <td>${x.name}</td><td>${fmt(x.qty)} ${x.unit}</td>
+ <td>${escapeHtml(x.name)}</td><td>${fmt(x.qty)} ${escapeHtml(x.unit)}</td>
  <td>${fmt(x.price)} ₽</td><td>${fmt(x.sum)} ₽</td>
  <td><button class="btn danger" data-remove="${i}" aria-label="Удалить">×</button></td>
  </tr>`).join('')}</tbody></table>`;
