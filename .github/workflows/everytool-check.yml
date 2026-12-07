@@ -18,26 +18,26 @@ jobs:
           node-version: 22
       - name: Validate manifest JSON
         run: node -e "JSON.parse(require('fs').readFileSync('everytool/manifest.webmanifest','utf8'))"
-      - name: Check app JavaScript syntax
+      - name: Check application JavaScript syntax
+        run: node --check everytool/app.js
+      - name: Check required application assets
         run: |
-          python - <<'PY'
-          import re
-          from pathlib import Path
-          html = Path('everytool/index.html').read_text(encoding='utf-8')
-          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
-          assert scripts, 'No application script found'
-          Path('/tmp/everytool.js').write_text('\n'.join(scripts), encoding='utf-8')
-          for path in ['everytool/privacy.html', 'everytool/icon.svg', 'everytool/sw.js']:
-              assert Path(path).is_file(), f'Missing required file: {path}'
-          PY
-          node --check /tmp/everytool.js
+          test -f everytool/index.html
+          test -f everytool/app.js
+          test -f everytool/app.css
+          test -f everytool/privacy.html
+          test -f everytool/privacy.css
+          test -f everytool/icon.svg
+          test -f everytool/sw.js
       - name: Check required interface features
         run: |
-          python - <<'PY'
-          from pathlib import Path
-          html = Path('everytool/index.html').read_text(encoding='utf-8')
-          required = ['compressBtn', 'resizeBtn', 'pdfBtn', 'cameraBtn', 'beforeinstallprompt', 'privacy.html']
-          missing = [item for item in required if item not in html]
-          assert not missing, f'Missing features: {missing}'
-          print('EVERYTOOL basic checks passed')
-          PY
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const html = fs.readFileSync('everytool/index.html', 'utf8');
+          const js = fs.readFileSync('everytool/app.js', 'utf8');
+          const combined = html + js;
+          const required = ['compressBtn', 'resizeBtn', 'pdfBtn', 'cameraBtn', 'beforeinstallprompt', 'privacy.html'];
+          const missing = required.filter(item => !combined.includes(item));
+          if (missing.length) throw new Error('Missing features: ' + missing.join(', '));
+          console.log('EVERYTOOL basic checks passed');
+          JS
