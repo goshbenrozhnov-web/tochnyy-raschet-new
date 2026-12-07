@@ -1,0 +1,35 @@
+name: EVERYTOOL security checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "everytool/**"
+      - ".github/workflows/security.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "everytool/**"
+      - ".github/workflows/security.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: everytool-security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-security:
+    name: Static security and syntax checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: node --check everytool/app.js
+      - name: Check security invariants
+        run: node scripts/security-check.mjs
+      - name: Validate PWA manifest
+        run: node -e "JSON.parse(require('fs').readFileSync('everytool/manifest.webmanifest','utf8')); console.log('Manifest JSON valid')"
