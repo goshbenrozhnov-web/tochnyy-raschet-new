@@ -1,5 +1,14 @@
-const CACHE = 'everytool-v3';
-const CORE = ['./', './index.html', './manifest.webmanifest', './privacy.html', './icon.svg'];
+const CACHE = 'everytool-v4';
+const CORE = [
+  './',
+  './index.html',
+  './app.css',
+  './app.js',
+  './manifest.webmanifest',
+  './privacy.html',
+  './privacy.css',
+  './icon.svg'
+];
 const CORE_URLS = new Set(CORE.map(path => new URL(path, self.registration.scope).href));
 
 self.addEventListener('install', event => {
@@ -18,8 +27,7 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-  if (!CORE_URLS.has(url.href)) return;
+  if (url.origin !== self.location.origin || !CORE_URLS.has(url.href)) return;
 
   event.respondWith(
     caches.match(request).then(cached => {
