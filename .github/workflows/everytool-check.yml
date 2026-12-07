@@ -1,0 +1,43 @@
+name: EVERYTOOL quality checks
+on:
+  push:
+    paths:
+      - "everytool/**"
+      - ".github/workflows/everytool-check.yml"
+  pull_request:
+    paths:
+      - "everytool/**"
+      - ".github/workflows/everytool-check.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate manifest JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('everytool/manifest.webmanifest','utf8'))"
+      - name: Check app JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path('everytool/index.html').read_text(encoding='utf-8')
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          assert scripts, 'No application script found'
+          Path('/tmp/everytool.js').write_text('\n'.join(scripts), encoding='utf-8')
+          for path in ['everytool/privacy.html', 'everytool/icon.svg', 'everytool/sw.js']:
+              assert Path(path).is_file(), f'Missing required file: {path}'
+          PY
+          node --check /tmp/everytool.js
+      - name: Check required interface features
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path('everytool/index.html').read_text(encoding='utf-8')
+          required = ['compressBtn', 'resizeBtn', 'pdfBtn', 'cameraBtn', 'beforeinstallprompt', 'privacy.html']
+          missing = [item for item in required if item not in html]
+          assert not missing, f'Missing features: {missing}'
+          print('EVERYTOOL basic checks passed')
+          PY
