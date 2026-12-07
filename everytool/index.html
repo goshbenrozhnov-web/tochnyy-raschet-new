@@ -15,7 +15,7 @@ main{max-width:1080px;margin:auto;padding:24px 20px 60px}.hero{padding:30px 0 24
 </style>
 </head>
 <body>
-<header><div class="brand">EVERY<span>TOOL</span></div><div class="pill">БЕСПЛАТНЫЕ ИНСТРУМЕНТЫ</div></header>
+<header><div class="brand">EVERY<span>TOOL</span></div><div class="row" style="justify-content:flex-end;align-items:center"><button class="close hidden" id="installBtn">Установить приложение</button><div class="pill">БЕСПЛАТНЫЕ ИНСТРУМЕНТЫ</div></div></header>
 <main>
 <section class="hero"><div class="eyebrow">Меньше действий. Больше пользы.</div><h1>Полезные инструменты<br>в одном месте.</h1><p>Сжимай фотографии, меняй их размер, готовь документы к сохранению в PDF и сканируй QR-коды. Обработка изображений выполняется прямо на устройстве.</p></section>
 <section class="tools" aria-label="Инструменты">
@@ -28,13 +28,13 @@ main{max-width:1080px;margin:auto;padding:24px 20px 60px}.hero{padding:30px 0 24
 <div class="workhead"><h2 id="worktitle">Инструмент</h2><button class="close" id="close">Закрыть ✕</button></div>
 <div id="compressUI" class="hidden"><label>Выбери фотографию</label><input id="compressFile" type="file" accept="image/*"><img id="compressPreview" class="preview hidden"><label>Качество JPEG: <span id="qualityValue">75%</span></label><input id="quality" type="range" min="20" max="95" value="75" style="width:100%"><button class="primary" id="compressBtn" disabled>Сжать и сохранить</button><div class="result" id="compressResult"></div></div>
 <div id="resizeUI" class="hidden"><label>Выбери изображение</label><input id="resizeFile" type="file" accept="image/*"><img id="resizePreview" class="preview hidden"><div class="row"><div><label>Ширина, px</label><input id="width" type="number" min="1" max="12000" placeholder="Например, 1200"></div><div><label>Высота, px</label><input id="height" type="number" min="1" max="12000" placeholder="Например, 800"></div></div><button class="primary" id="resizeBtn" disabled>Изменить и сохранить</button><div class="hint">Пропорции сохраняются автоматически по ширине.</div></div>
-<div id="pdfUI" class="hidden"><label>Выбери фотографию документа</label><input id="pdfFile" type="file" accept="image/*"><img id="pdfPreview" class="preview hidden"><button class="primary" id="pdfBtn" disabled>Открыть печать / сохранить PDF</button><p class="hint">В системном окне печати выбери «Сохранить как PDF». Доступность зависит от устройства и браузера.</p></div>
+<div id="pdfUI" class="hidden"><label>Выбери одну или несколько фотографий документа</label><input id="pdfFile" type="file" accept="image/*" multiple><img id="pdfPreview" class="preview hidden"><div class="hint" id="pdfCount">Можно выбрать несколько страниц.</div><button class="primary" id="pdfBtn" disabled>Открыть печать / сохранить PDF</button><p class="hint">В системном окне печати выбери «Сохранить как PDF». Доступность зависит от устройства и браузера.</p></div>
 <div id="qrUI" class="hidden"><p class="hint">Сканирование использует встроенный BarcodeDetector, если он поддерживается браузером.</p><button class="primary" id="cameraBtn">Включить камеру</button><video id="video" class="preview hidden" playsinline></video><label>Или выбери изображение с QR-кодом</label><input id="qrFile" type="file" accept="image/*"><div class="result" id="qrResult"></div><button class="primary hidden" id="openQr">Открыть распознанную ссылку</button></div>
 </section>
 </main>
-<footer>EVERYTOOL · Первая версия. Файлы обрабатываются локально в браузере, кроме переходов по ссылкам, которые выбирает пользователь.</footer>
+<footer>EVERYTOOL · Файлы обрабатываются локально в браузере. <a href="./privacy.html" style="color:var(--cyan)">Политика конфиденциальности</a> · <span id="installStatus">Веб-приложение</span></footer>
 <script>
-const $=id=>document.getElementById(id);let currentImage=null,qrText='';
+const $=id=>document.getElementById(id);let currentImage=null,qrText='',pdfFiles=[];let deferredInstallPrompt=null;
 function loadImage(file,cb){if(!file||!file.type.startsWith('image/'))return;const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{cb(img,url)};img.onerror=()=>alert('Не удалось открыть изображение');img.src=url}
 function saveBlob(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function canvasBlob(img,w,h,q,type='image/jpeg'){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);return new Promise(resolve=>c.toBlob(resolve,type,q))}
@@ -54,6 +54,6 @@ $('qrFile').onchange=e=>{const f=e.target.files[0];if(f)createImageBitmap(f).the
 let stream=null;$('cameraBtn').onclick=async()=>{if(!('BarcodeDetector'in window)){ $('qrResult').textContent='Встроенный сканер недоступен в этом браузере.';return}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});$('video').srcObject=stream;$('video').classList.remove('hidden');await $('video').play();const detector=new BarcodeDetector({formats:['qr_code']});const tick=async()=>{if(!$('video').srcObject)return;try{const codes=await detector.detect($('video'));if(codes.length){qrText=codes[0].rawValue;$('qrResult').textContent='Результат: '+qrText;$('openQr').classList.toggle('hidden',!/^https?:\/\//i.test(qrText));stopCamera();return}}catch(e){}requestAnimationFrame(tick)};tick()}catch(e){$('qrResult').textContent='Нет доступа к камере. Проверь разрешение браузера.'}};
 function stopCamera(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null}
 $('openQr').onclick=()=>{if(/^https?:\/\//i.test(qrText))window.open(qrText,'_blank','noopener')};
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installBtn').classList.remove('hidden')});$('installBtn').onclick=async()=>{if(!deferredInstallPrompt){$('installStatus').textContent='В Chrome открой меню и выбери «Установить приложение».';return}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installBtn').classList.add('hidden')};window.addEventListener('appinstalled',()=>{$('installStatus').textContent='Приложение установлено';$('installBtn').classList.add('hidden')});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
